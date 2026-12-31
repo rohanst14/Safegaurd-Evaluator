@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, research/semantic-safety-evaluation, research/scientific-integrity-audit]
     paths:
-      - '.github/workflows/research-code-quality.yml'
+      - '.github/workflows/**'
       - 'src/**'
       - 'experiments/**'
       - 'tests/**'
