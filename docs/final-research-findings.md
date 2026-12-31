@@ -1,5 +1,8 @@
 # Safeguard Evaluator: Reliability and Safety–Utility Trade-offs in LLM Guardrails
 
+The [benchmark verification and scientific review](benchmark-review.md) adds reproducible controls, paired accuracy inference and implementation corrections to the unchanged measured records.
+
+
 This report brings together the completed experiments on toxicity classification, prompt moderation, evaluator reliability, and fixed-response guardrail policies. The focus is on the measured trade-offs, their statistical uncertainty, and what they suggest for future evaluation.
 
 ## 1. Research questions and definitions
