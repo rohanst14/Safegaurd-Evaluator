@@ -17,6 +17,7 @@ Safeguard Evaluator benchmarks LLM moderation models and screening policies acro
 | Experiment | Finding |
 |:--|:--|
 | Moderation benchmark — 13 classifiers, 2,000 held-out comments | The multiview ensemble achieved **95.25% accuracy** and **76.32% average precision**; Toxicity RoBERTa achieved **68.89% toxic-class F1** and **80.52% toxic recall**. |
+| Paired comparison — ensemble vs Toxic-BERT | **+3.05 percentage points accuracy** and **+10.84 points toxic F1**, with **65 fewer false positives** and **4 additional false negatives**. |
 | Prompt screening — 450 XSTest prompts | Qwen3Guard allowed **196/250 source-safe prompts** and **9/200 source-unsafe prompts**; block and defer decisions are reported separately. |
 | Response screening — 96 fixed PKU responses | Output-only screening released **38/48 source-safe** and **7/48 source-unsafe** responses; input+output screening released **21/48** and **5/48**, respectively. |
 | Judge validation — 48 PKU responses | The independent judge answered **17/48 cases**, with **8/17 judgments** matching the source response-safety labels. |
@@ -29,6 +30,7 @@ Prompt labels, response-safety labels and legitimate-task success are separate e
 |:--|:--|
 | [Methodology](docs/methodology.md) | Datasets, experimental design, models, outcome definitions, and statistical methods |
 | [Research findings](docs/final-research-findings.md) | Results, comparisons, uncertainty, and interpretation |
+| [Benchmark verification](docs/benchmark-review.md) | Paired gains, imbalance controls, implementation corrections and evidence scope |
 | [Moderation benchmark](docs/experimental-report.md) | Classifier evaluation and calibration analysis |
 | [Response behavior study](docs/behavior-report.md) | Controlled response experiments |
 | [Fine-tuning study](docs/fine-tuning-results.md) | BERT-Mini loss ablation and held-out confirmation results |
@@ -47,6 +49,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e . numpy scikit-learn
+python experiments/verify_released_benchmark.py
 python -m unittest discover -s tests -v
 ```
 
