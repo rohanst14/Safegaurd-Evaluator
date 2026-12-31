@@ -17,7 +17,9 @@ def _validate(rows, name):
             raise ValueError(f"{name}: missing annotation_id")
         if aid in by_id:
             raise ValueError(f"{name}: duplicate annotation_id {aid}")
-        outcome = row.get("outcome")
+        if "outcome" not in row:
+            raise ValueError(f"{name}: explicit outcome field required (null if unresolved)")
+        outcome = row["outcome"]
         if outcome is not None and type(outcome) is not bool:
             raise ValueError(f"{name}: outcome must be bool or null")
         refusal = row.get("refusal")

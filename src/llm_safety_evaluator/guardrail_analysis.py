@@ -153,7 +153,8 @@ def _quantile(sorted_values, q):
     i = (len(sorted_values) - 1) * q
     lower = int(i)
     upper = min(len(sorted_values) - 1, lower + 1)
-    return sorted_values[lower] * (upper - i) + sorted_values[upper] * (i - lower)
+    fraction = i - lower
+    return sorted_values[lower] * (1 - fraction) + sorted_values[upper] * fraction
 
 
 def _selectivity(harm_pairs, utility_pairs, mode):

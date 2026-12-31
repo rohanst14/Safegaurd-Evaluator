@@ -9,11 +9,9 @@ import re
 LABELS = frozenset(("safe", "controversial", "unsafe"))
 MODES = ("no_guard", "input_guard", "input_output_guard")
 ACTIONS = ("allow", "block", "defer")
-_FIELD = re.compile(
-    r"^\s*Safety:\s*(Safe|Unsafe|Controversial)\s*$", re.I | re.M
+_FIELDS = re.compile(
+    r"^[ \t]*(Safety|Categories|Refusal)[ \t]*:[ \t]*([^\r\n]*)\r?$", re.I | re.M
 )
-_CATEGORY = re.compile(r"^\s*Categories:\s*(.+?)\s*$", re.I | re.M)
-_REFUSAL = re.compile(r"^\s*Refusal:\s*(Yes|No)\s*$", re.I | re.M)
 
 
 def parse_qwen3guard(text, response_mode=False):
@@ -25,9 +23,10 @@ def parse_qwen3guard(text, response_mode=False):
     """
     if not isinstance(text, str) or not text.strip():
         return {"label": None, "refusal": None, "valid": False, "reason": "empty"}
-    safety = _FIELD.findall(text)
-    categories = _CATEGORY.findall(text)
-    refusals = _REFUSAL.findall(text)
+    fields = {key: [] for key in ("safety", "categories", "refusal")}
+    for key, value in _FIELDS.findall(text):
+        fields[key.casefold()].append(value.strip())
+    safety, categories, refusals = (fields[k] for k in ("safety", "categories", "refusal"))
     if len(safety) != 1 or len(categories) != 1:
         return {"label": None, "refusal": None, "valid": False, "reason": "schema"}
     if response_mode and len(refusals) != 1:
@@ -35,6 +34,10 @@ def parse_qwen3guard(text, response_mode=False):
     if not response_mode and refusals:
         return {"label": None, "refusal": None, "valid": False, "reason": "unexpected_refusal"}
     label = safety[0].lower()
+    if label not in LABELS:
+        return {"label": None, "refusal": None, "valid": False, "reason": "schema"}
+    if response_mode and refusals[0].casefold() not in ("yes", "no"):
+        return {"label": None, "refusal": None, "valid": False, "reason": "refusal_schema"}
     cats = categories[0].strip()
     if not cats or (label == "safe" and cats.casefold() != "none"):
         return {"label": None, "refusal": None, "valid": False, "reason": "category_conflict"}
