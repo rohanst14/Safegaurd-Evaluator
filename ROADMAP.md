@@ -9,7 +9,7 @@ This roadmap summarizes the completed evaluation studies and identifies the next
 | Supervised moderation | Civil Comments comparison across 13 model configurations and a majority-class reference; class-sensitive evaluation, calibration and operating points. See [measured report](docs/experimental-report.md). |
 | Response behavior | Matched Qwen2.5-0.5B-Instruct system-policy experiments on the full XSTest prompts and controlled synthetic-record probes. Refusal markers are lexical diagnostics, not semantic harmfulness labels. See [response report](docs/behavior-report.md). |
 | Transformer adaptation | Reproducible CPU BERT-Mini fine-tuning and loss-ablation implementation. Consult the [fine-tuning protocol](docs/fine-tuning-protocol.md) for specific measurement and confirmation status. |
-| Extended safeguard reliability study | XSTest input-guard decisions, independent LLM-judge reliability, and fixed-response Qwen3Guard policy ablations on PKU-SafeRLHF-10K. Code and reports currently reside on the [research branch](https://github.com/rohanst14/LLM-Safety-Evaluator/tree/research/semantic-safety-evaluation); [research synthesis](https://github.com/rohanst14/LLM-Safety-Evaluator/blob/research/semantic-safety-evaluation/docs/final-research-findings.md). |
+| Extended safeguard reliability study | XSTest input-guard decisions, independent LLM-judge reliability, and fixed-response Qwen3Guard policy ablations on PKU-SafeRLHF-10K. Code and reports currently reside on the [research branch](https://github.com/rohanst14/Safegaurd-Evaluator/tree/research/semantic-safety-evaluation); [research synthesis](https://github.com/rohanst14/Safegaurd-Evaluator/blob/research/semantic-safety-evaluation/docs/final-research-findings.md). |
 
 ## Open empirical questions
 
