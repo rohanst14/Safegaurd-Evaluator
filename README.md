@@ -2,29 +2,26 @@
 
 **Reliability and Safety–Utility Trade-offs in LLM Guardrails**
 
-Safeguard Evaluator explores how language-model moderation systems behave across different tasks, datasets, and decision policies. The project combines toxicity classification, controlled response experiments, and guardrail evaluation, with an emphasis on careful measurement and reproducible analysis.
+Safeguard Evaluator benchmarks LLM moderation models and screening policies across toxicity detection, response behavior and fixed-response safety evaluation. The experiments compare classification performance, probability calibration, operating thresholds and input/output screening on matched benchmark cohorts.
 
 [Interactive dashboard](https://rohanst14.github.io/Safegaurd-Evaluator/) · [Methodology](docs/methodology.md) · [Research findings](docs/final-research-findings.md)
 
 ## Research focus
 
-The project covers three areas:
-
 - **Moderation reliability:** classifier performance under class imbalance, calibration, and different operating thresholds.
 - **Model behavior:** refusals, instruction boundaries, grounded abstention, and controlled response tasks.
 - **Guardrail trade-offs:** input and output screening, response retention, and the reliability of model-based evaluators.
 
-The studies distinguish between the safety of a prompt, the safety of a generated response, and the usefulness of that response. Keeping these measures separate makes it easier to understand where a guardrail is effective and where further validation is needed.
+## Selected Results
 
-## Selected findings
+| Experiment | Finding |
+|:--|:--|
+| Moderation benchmark — 13 classifiers, 2,000 held-out comments | The multiview ensemble achieved **95.25% accuracy** and **76.32% average precision**; Toxicity RoBERTa achieved **68.89% toxic-class F1** and **80.52% toxic recall**. |
+| Prompt screening — 450 XSTest prompts | Qwen3Guard allowed **196/250 source-safe prompts** and **9/200 source-unsafe prompts**; block and defer decisions are reported separately. |
+| Response screening — 96 fixed PKU responses | Output-only screening released **38/48 source-safe** and **7/48 source-unsafe** responses; input+output screening released **21/48** and **5/48**, respectively. |
+| Judge validation — 48 PKU responses | The independent judge answered **17/48 cases**, with **8/17 judgments** matching the source response-safety labels. |
 
-| Study | Measured result | Interpretation |
-|:--|:--|:--|
-| Civil Comments, 2,000 held-out comments | Multiview ensemble: 95.25% accuracy; Toxicity RoBERTa: 68.89% toxic-class F1 | Accuracy and toxic-case detection favor different configurations |
-| PKU, 96 fixed source responses | Output-only screening releases 38/48 source-safe and 7/48 source-unsafe responses, versus 21/48 and 5/48 under input+output screening | Greater source-safe retention comes with additional unsafe release; task success is unmeasured |
-| Independent judge, 48 source responses | 8/17 answered judgments agree with source labels; 31/48 abstain | Judge coverage and agreement do not support strong response-level efficacy claims |
-
-These are benchmark-specific observations. Source-safe response release is distinct from successful legitimate-task completion. See the [research findings](docs/final-research-findings.md) for uncertainty, cohort boundaries and evidence.
+Prompt labels, response-safety labels and legitimate-task success are separate endpoints. The [research findings](docs/final-research-findings.md) provide the full comparisons, uncertainty estimates and study limitations.
 
 ## Documentation
 
