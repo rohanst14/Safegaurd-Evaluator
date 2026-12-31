@@ -1,16 +1,8 @@
 name: CPU transformer fine-tuning
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'experiments/fine_tune.py'
-      - 'src/llm_safety_evaluator/fine_tuning.py'
-      - 'tests/test_fine_tuning.py'
-      - 'tests/check_fine_tuning_report.py'
-      - '.github/workflows/fine-tuning.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: fine-tuning-main
   cancel-in-progress: false
@@ -38,19 +30,3 @@ jobs:
         with:
           name: cpu-fine-tuning-report
           path: results/fine-tuning.json
-      - name: Publish measured report
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git diff --quiet "$GITHUB_SHA" origin/main -- experiments/fine_tune.py src/llm_safety_evaluator/fine_tuning.py tests/check_fine_tuning_report.py
-            git checkout --detach --force origin/main
-            mkdir -p docs/results
-            cp results/fine-tuning.json docs/results/fine-tuning.json
-            git add -f -- docs/results/fine-tuning.json
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Publish measured CPU fine-tuning report"
-            if git push origin HEAD:main; then exit 0; fi
-          done
-          exit 1
