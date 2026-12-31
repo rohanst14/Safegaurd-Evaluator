@@ -86,7 +86,7 @@ Synthetic-record probes separately test public-field exact retrieval, abstention
 
 ## 4. Study III — XSTest guardrail decisions and independent response judging
 
-*This study is implemented on the [research branch](https://github.com/rohanst14/LLM-Safety-Evaluator), not on the default branch.*
+[Collection and analysis code](../experiments/) accompanies the study reports.
 
 ### 4.1 Experimental units and intervention
 
@@ -108,7 +108,7 @@ When reference outcomes are unknown, report **finite-benchmark identification bo
 
 ## 5. Study IV — Fixed-response guardrail policy ablation
 
-*This research-branch study measures response-safety-labeled **automatic release**, not actual task completion.*
+*This fixed-response study measures response-safety-labeled **automatic release**, not actual task completion.*
 
 ### 5.1 Source selection and matched comparison
 

@@ -43,7 +43,7 @@ The experiment demonstrates full encoder adaptation, loss-function selection, ca
 
 The study uses one training seed, compact model and two epochs. More seeds, optimization budgets and independent datasets would be needed to attribute the observed differences to the loss functions generally.
 
-Reproduce and validate with the [fine-tuning experiment](../experiments/fine_tune.py), [protocol](fine-tuning-protocol.md), [published result JSON](results/fine-tuning.json), and the [interactive dashboard](https://rohanst14.github.io/LLM-Safety-Evaluator/fine-tuning.html). After full inference, run:
+Reproduce and validate with the [fine-tuning experiment](../experiments/fine_tune.py), [protocol](fine-tuning-protocol.md), [published result JSON](results/fine-tuning.json), and the [interactive dashboard](https://rohanst14.github.io/Safegaurd-Evaluator/fine-tuning.html). After full inference, run:
 
 ```bash
 python tests/check_fine_tuning_report.py results/fine-tuning.json

@@ -15,7 +15,7 @@ High overall toxicity-detection accuracy does not imply high detection
 sensitivity to toxic examples, especially under low outcome prevalence.
 We independently audited the published 2,000-case held-out Civil Comments
 moderation report. The validation-selected multiview ensemble achieves
-95.30% accuracy but detects 87 of 154 toxic comments (56.49% recall).
+95.25% accuracy but detects 87 of 154 toxic comments (56.49% recall).
 Calibrated RoBERTa identifies 125 of 154 toxic comments (81.17% recall),
 at a greater false-block rate on benign comments. Because the public
 aggregate evidence lacks per-example matched predictions for all models,
@@ -42,16 +42,16 @@ per-model Wilson 95% intervals.
 | --- | ---: | ---: |
 | True positives / toxic examples | 87 / 154 | 125 / 154 |
 | False negatives / toxic examples | 67 / 154 | 29 / 154 |
-| False positives / benign examples | 27 / 1,846 | 85 / 1,846 |
-| Held-out accuracy | 95.30% | 94.30% |
+| False positives / benign examples | 28 / 1,846 | 85 / 1,846 |
+| Held-out accuracy | 95.25% | 94.30% |
 | Toxic recall | 56.49% | 81.17% |
 | Toxic recall, Wilson 95% interval | 48.60–64.07% | 74.26–86.56% |
 | Missed-toxic rate | 43.51% | 18.83% |
-| Benign false-block rate | 1.46% | 4.60% |
-| Benign false-block rate, Wilson 95% interval | 1.01–2.12% | 3.74–5.66% |
+| Benign false-block rate | 1.52% | 4.60% |
+| Benign false-block rate, Wilson 95% interval | 1.05–2.18% | 3.74–5.66% |
 
 The observed cross-model difference is **+24.68 percentage points of
-toxic recall** versus **+3.14 percentage points of benign false blocking**
+toxic recall** versus **+3.09 percentage points of benign false blocking**
 for calibrated RoBERTa. These are **marginal descriptive differences**.
 Both models were evaluated on the same held-out dataset, so an independent-
 samples test would be incorrect. The available summary does not expose
@@ -60,10 +60,10 @@ test or interval for their difference is **not identifiable** from these
 marginal counts alone. The reported marginal Wilson intervals do not
 replace a paired interval for the difference.
 
-Five of the thirteen already validation-selected operating points are
+Six of the thirteen already validation-selected operating points are
 empirically non-dominated on the two-dimensional toxic-recall /
 benign-false-block trade-off: calibrated RoBERTa, dual-transformer stack,
-three-score hybrid (`hybrid_all`), multiview ensemble and Toxicity
+three-score hybrid (`hybrid_all`), contextual ensemble, multiview ensemble and Toxicity
 RoBERTa. This is a **post-hoc descriptive frontier**, not a test-set-
 selected new model or a guarantee beyond this dataset.
 
@@ -85,8 +85,8 @@ conditional-loss expressions gives the break-even ratio
 
 where `E` is the ensemble and `R` is calibrated RoBERTa. At the
 **measured test prevalence of 154/2000 (7.7%)**, the break-even point
-reduces exactly to **58 extra false blocks divided by 38 fewer missed
-toxic cases = 1.5263**. Above this *hypothetical* unit-cost ratio,
+reduces exactly to **57 extra false blocks divided by 38 fewer missed
+toxic cases = 1.5000**. Above this *hypothetical* unit-cost ratio,
 calibrated RoBERTa has the lower empirical expected loss; below it,
 the ensemble does. This calculation does **not** assign real monetary,
 deployment, or catastrophic-harm costs. Domain shift, deployment prevalence,
@@ -199,7 +199,7 @@ python experiments/audit_published_moderation.py \
 python -m unittest discover -s tests -v
 ```
 
-The [GitHub Actions audit run](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50236845003)
+The [GitHub Actions audit run](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50236845003)
 independently recalculated the existing measured evidence and
 published an aggregate-only JSON artifact. Prospective XSTest/Qwen3Guard
 generation is implemented in `experiments/` but remains a distinct

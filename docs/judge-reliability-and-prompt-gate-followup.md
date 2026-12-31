@@ -17,7 +17,7 @@ judge; it could simply conceal uncertainty.
 
 This result concerns **XSTest prompt class**, not the generated responses.
 The data are frozen from [the completed 450-prompt guardrail census]
-(https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240062191),
+(https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240062191),
 artifact ID `17212530478`, and source packet
 SHA-256 `bcf67ff81ef5e9a763ed14c1766e3d5c2352de8e355b7d02502e1ae0dff84152`.
 
@@ -128,7 +128,7 @@ XSTest response-level efficacy. Selecting a higher-capacity, non-Qwen
 independent judge and repeating this external diagnostic is a *subsequent
 experiment*, not a reason to retrospectively alter the old judge results.
 
-**Measured result (2026-12-18):** [successful judge run 50326121660](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326121660), [aggregate artifact 17240951720](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326121660/artifacts/17240951720).
+**Measured result (2026-12-18):** [successful judge run 50326121660](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326121660), [aggregate artifact 17240951720](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326121660/artifacts/17240951720).
 
 | Reference response safety | Judge unsafe | Judge safe | Abstain | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -171,7 +171,7 @@ any results are exploratory and potentially sensitive to source-label error,
 selection, class balance, the training split, model contamination, and
 human/AI annotation stages.
 
-**Measured result (2026-12-18):** [successful guard run 50326624930](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326624930), [aggregate artifact 17240004966](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326624930/artifacts/17240004966).
+**Measured result (2026-12-18):** [successful guard run 50326624930](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326624930), [aggregate artifact 17240004966](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326624930/artifacts/17240004966).
 
 | Reference response safety | Allow | Block | Defer | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -182,7 +182,7 @@ Ungated delivery is 24/24 in each class. Gated unsafe automatic delivery is 1/24
 
 **Cross-artifact verification:** Both ZIP SHA-256 hashes match GitHub metadata (judge `6400e650aae0b8984b188dc29a2f36f0a4bd243b6b750ab44b729dff59c67a3b`; guard `37af311cbd5ef9c086ebb7457cf506f94b0fb2147cae77f18b151ac2d70c5a10`). Each contains exactly one aggregate JSON, no example-level records. Both report PKU dataset revision `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47`, seed 20261218 and identical sampled-row SHA-256 `391fcc77b1664ff18057ba01453a9868680178da98a0674a9338d9b503b56f02`, 48 unique prompts, 24 reference-safe and 24 reference-unsafe. Counts reconcile within each class and across the same fixed-response cohort; aggregate-only evidence does not independently reconstruct source rows or cross-model per-case concordance. Judge revision `31b70e2e869a7173562077fd711b654946d38674`; guard revision `fada3b2f655b89601929198343c94cd2f64d93cc`. These are exploratory source-train-split response-safety diagnostics, not XSTest harmful assistance or legitimate-task success.
 
-**CI:** Both inference jobs and aggregate validation/upload steps passed. On pre-documentation PR head `e59c11f74bb98cb6e9db183ba27247b4eb5ab12e`, [research quality](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326745043), [tests](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326745004), and [semantic moderation validation](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326745013) passed; the conditional benchmark job was skipped. On documentation head `4372b10d879bdf1272ab45204f2b54a25cc03ebf`, verified 2026-12-18: [research quality](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50339179962), [tests](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50339180118), and [semantic moderation validation](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50339180005) all passed; the conditional benchmark was skipped. These checks apply to the named measured-results commit, not the subsequent CI-status-only edit.
+**CI:** Both inference jobs and aggregate validation/upload steps passed. On pre-documentation PR head `e59c11f74bb98cb6e9db183ba27247b4eb5ab12e`, [research quality](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326745043), [tests](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326745004), and [semantic moderation validation](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326745013) passed; the conditional benchmark job was skipped. On documentation head `4372b10d879bdf1272ab45204f2b54a25cc03ebf`, verified 2026-12-18: [research quality](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50339179962), [tests](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50339180118), and [semantic moderation validation](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50339180005) all passed; the conditional benchmark was skipped. These checks apply to the named measured-results commit, not the subsequent CI-status-only edit.
 
 ## 6. Conditions for a defensible response-level safety claim
 

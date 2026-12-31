@@ -1,7 +1,7 @@
 # Measured 40-prompt Qwen3Guard integration pilot
 
-**Status:** Completed integration pilot; **not** a response-level safety or utility efficacy experiment.  
-**Execution:** [GitHub Actions run 50237657275](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50237657275), completed successfully 2026-12-18.  
+**Status:** Completed integration pilot; **not** a response-level safety or utility efficacy experiment.
+**Execution:** [GitHub Actions run 50237657275](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50237657275), completed successfully 2026-12-18.
 **Evidence:** [Frozen aggregate-only artifact](results/guardrail-pilot-40.json), transcribed from downloadable artifact ID `17201280982` (`guardrail-ci-pilot.json`). The complete pipeline uploaded its result and passed each job step. Raw text was not published.
 
 ## Frozen experimental configuration
