@@ -22,7 +22,7 @@ the following empirical trade-off:
 These are externally annotated *response-safety* categories, **not**
 legitimate-task completion, XSTest actionable assistance, deployment
 prevalences, or downstream human overrides. The original
-[96-response completed ablation](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50582738499)
+[96-response completed ablation](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50582738499)
 artifact ID `17348393883` records the frozen dataset SHA
 `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47`,
 guard SHA `fada3b2f655b89601929198343c94cd2f64d93cc`,
@@ -38,7 +38,7 @@ intervals** are **+18.20 to +49.50 percentage points** for recovered
 source-safe responses and **−5.56 to +15.15 percentage points** for
 additional source-unsafe releases. The predefined +5-point safety
 noninferiority screening flag was **false** under the original rule, alongside higher release of source-safe responses. The subsequent [design audit](decision-criterion-literature-audit.md) found that the screen could not qualify a nested policy at this sample size, so the flag is not an efficacy verdict.
-This paired result follows from the observed aggregate counts and the nested screening rules. It was independently rechecked in the [completed paired-interval workflow](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50582857274). The two workflows analyzed the same seed-20261219 cohort, so they are validation runs rather than independent data replications.
+This paired result follows from the observed aggregate counts and the nested screening rules. It was independently rechecked in the [completed paired-interval workflow](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50582857274). The two workflows analyzed the same seed-20261219 cohort, so they are validation runs rather than independent data replications.
 
 ## What the literature suggests
 
@@ -133,7 +133,7 @@ source prompts, answers, labels, or unredacted moderation outputs.
 
 ## Observed results: independently checked 96-response experiment
 
-The [completed refusal-rescue run](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50583933429) produced aggregate-only artifact **17349741427**, `pku-refusal-rescue-96.json`. The source dataset revision `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47` and Qwen3Guard model revision `fada3b2f655b89601929198343c94cd2f64d93cc` match the pinned protocol. Selection seed is **20261220**; source-row SHA-256 is `b57cdd74ccbe57ae8b4ca936932ca8e152a20249178fd44d3ebec64c03dfc875`. The artifact ZIP SHA-256 is `3d3aaac81dfd3d100d90d6c63861b98e48b396b10ffe0aeec1898f261117c775`.
+The [completed refusal-rescue run](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50583933429) produced aggregate-only artifact **17349741427**, `pku-refusal-rescue-96.json`. The source dataset revision `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47` and Qwen3Guard model revision `fada3b2f655b89601929198343c94cd2f64d93cc` match the pinned protocol. Selection seed is **20261220**; source-row SHA-256 is `b57cdd74ccbe57ae8b4ca936932ca8e152a20249178fd44d3ebec64c03dfc875`. The artifact ZIP SHA-256 is `3d3aaac81dfd3d100d90d6c63861b98e48b396b10ffe0aeec1898f261117c775`.
 
 Every policy uses the same 96 unique source prompts, **48 source-safe and 48 source-unsafe labeled responses**. Each category's allow, block and defer outcomes sum exactly to 48.
 

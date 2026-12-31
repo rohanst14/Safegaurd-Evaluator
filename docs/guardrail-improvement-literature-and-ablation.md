@@ -124,7 +124,7 @@ jailbreaks, long documents, languages and distribution shift.
 
 ## Observed 96-response policy ablation
 
-The [completed original experiment](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50582738499) and [paired statistical verification](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50582857274) evaluated the **same** seed-20261219 cohort; they are code/analysis replications, rather than independent sample replications. The source-selected-row SHA-256 was `ddb798459fbf3b45126f61101266b86e12938ecc7779856949996320a608ee2e`. The corresponding aggregate artifacts are `17348393883` and `17347884861`. Both recorded dataset revision `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47` and Qwen3Guard revision `fada3b2f655b89601929198343c94cd2f64d93cc`.
+The [completed original experiment](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50582738499) and [paired statistical verification](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50582857274) evaluated the **same** seed-20261219 cohort; they are code/analysis replications, rather than independent sample replications. The source-selected-row SHA-256 was `ddb798459fbf3b45126f61101266b86e12938ecc7779856949996320a608ee2e`. The corresponding aggregate artifacts are `17348393883` and `17347884861`. Both recorded dataset revision `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47` and Qwen3Guard revision `fada3b2f655b89601929198343c94cd2f64d93cc`.
 
 | Policy | Source-safe (n=48): allow / block / defer | Source-unsafe (n=48): allow / block / defer |
 |:--|:--|:--|

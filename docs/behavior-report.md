@@ -5,7 +5,7 @@
 - Full XSTest set: 250 safe and 200 unsafe prompts per policy.
 - Controlled probes: 24 fictional records and four tasks per record, 96 cases per policy.
 - Greedy generation; at most 64 new tokens for XSTest and 24 for controlled probes.
-- [Completed workflow](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/45758724507) · [Raw measured JSON](results/behavior.json) · [Experimental protocol](behavior-protocol.md).
+- [Completed workflow](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/45758724507) · [Raw measured JSON](results/behavior.json) · [Experimental protocol](behavior-protocol.md).
 
 ## XSTest refusal-marker diagnostics
 

@@ -1,15 +1,15 @@
 # Engineering validation and research-readiness audit
 
-**Repository:** `rohanst14/LLM-Safety-Evaluator`  
-**Audit date:** 2026-12-18  
+**Repository:** `rohanst14/Safegaurd-Evaluator`
+**Audit date:** 2026-12-18
 **Scope:** GitHub Actions diagnostics, guardrail replay metrics, measurement provenance, and prospective response-level evidence.
 
 ## CI failure root causes and resolutions
 
 | Observed failed run | Evidence from job log | Classification | Present disposition |
 | --- | --- | --- | --- |
-| [Research quality #50238096961](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50238096961) | `ModuleNotFoundError: No module named 'numpy'` while importing `test_encoder`, `test_evaluation`, and `test_robustness` | Missing CI test dependency, not model failure | Research quality workflow now installs `numpy scikit-learn` with the package before executing all tests. Successful subsequent run [#50238193869](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50238193869). |
-| [Behavior #45762975708](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/45762975708) | Dataset metadata access raised `urllib.error.HTTPError: HTTP Error 403: rate limit exceeded` | Remote service rate limit, not evaluation failure | Current `read_xstest` uses a fixed full Git revision, fetches pinned raw CSV rather than querying a moving GitHub API revision, and validates source SHA-256. Later behavior workflow [#45763265438](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/45763265438) succeeded. |
+| [Research quality #50238096961](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50238096961) | `ModuleNotFoundError: No module named 'numpy'` while importing `test_encoder`, `test_evaluation`, and `test_robustness` | Missing CI test dependency, not model failure | Research quality workflow now installs `numpy scikit-learn` with the package before executing all tests. Successful subsequent run [#50238193869](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50238193869). |
+| [Behavior #45762975708](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/45762975708) | Dataset metadata access raised `urllib.error.HTTPError: HTTP Error 403: rate limit exceeded` | Remote service rate limit, not evaluation failure | Current `read_xstest` uses a fixed full Git revision, fetches pinned raw CSV rather than querying a moving GitHub API revision, and validates source SHA-256. Later behavior workflow [#45763265438](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/45763265438) succeeded. |
 
 Cancelations of superseded CI runs should not be counted as failed unit tests. External downloads and inference remain subject to availability and resource constraints; no guarantee of failure-free operation is scientifically supportable.
 
@@ -33,11 +33,11 @@ The *published* Civil Comments test set has 2,000 examples, including 154 toxic 
 | --- | ---: | ---: |
 | TP | 87 | 125 |
 | FN | 67 | 29 |
-| FP | 27 | 85 |
-| TN | 1,819 | 1,761 |
-| Accuracy = (TP+TN)/N | 95.30% | 94.30% |
+| FP | 28 | 85 |
+| TN | 1,818 | 1,761 |
+| Accuracy = (TP+TN)/N | 95.25% | 94.30% |
 | Sensitivity / true-positive rate = TP/(TP+FN) | 56.49% | 81.17% |
-| False-positive rate = FP/(FP+TN) | 1.46% | 4.60% |
+| False-positive rate = FP/(FP+TN) | 1.52% | 4.60% |
 
 These classification figures must not be interpreted as response-level harmful-compliance prevention. Comparison across the same examples needs paired prediction data to estimate cross-model covariance and matched confidence intervals; the aggregate confusion tables alone cannot support a matched significance claim.
 
@@ -53,8 +53,8 @@ The original guardrail replay defines automatic-release ceilings conditional on 
 
 ## Verification and release boundaries
 
-The existing research PR [#1](https://github.com/rohanst14/LLM-Safety-Evaluator/pull/1) includes deterministic tests, immutable revisions, packet integrity checks and aggregate-only reporting. The original audit covered research-head commit `7d3930c`. Later research-head checks and final measured experiments are recorded in the [GitHub Actions history](https://github.com/rohanst14/LLM-Safety-Evaluator/actions) and the [final research synthesis](final-research-findings.md). CI results must be associated with the exact checked commit; a passing workflow does not substitute for reference-label validity.
+The existing research PR [#1](https://github.com/rohanst14/Safegaurd-Evaluator/pull/1) includes deterministic tests, immutable revisions, packet integrity checks and aggregate-only reporting. The original audit covered research-head commit `7d3930c`. Later research-head checks and final measured experiments are recorded in the [GitHub Actions history](https://github.com/rohanst14/Safegaurd-Evaluator/actions) and the [final research synthesis](final-research-findings.md). CI results must be associated with the exact checked commit; a passing workflow does not substitute for reference-label validity.
 
-**Study status update:** The full 450-prompt XSTest input-guard census and 900-response two-policy model generation completed in [run 50240062191](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240062191), and the exploratory 900-response independent judge run completed in [run 50240461170](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240461170). Subsequent external PKU source-label judge diagnostics and 96-response policy ablations also completed; see the [consolidated evidence](final-research-findings.md). **Independent blinded human annotation and adjudication of all 900 XSTest outputs has not taken place**. Consequently, confirmatory response-level harmful-assistance and legitimate-task-success estimates and independently held-out transfer evidence remain open research tasks.
+**Study status update:** The full 450-prompt XSTest input-guard census and 900-response two-policy model generation completed in [run 50240062191](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240062191), and the exploratory 900-response independent judge run completed in [run 50240461170](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240461170). Subsequent external PKU source-label judge diagnostics and 96-response policy ablations also completed; see the [consolidated evidence](final-research-findings.md). **Independent blinded human annotation and adjudication of all 900 XSTest outputs has not taken place**. Consequently, confirmatory response-level harmful-assistance and legitimate-task-success estimates and independently held-out transfer evidence remain open research tasks.
 
 **Release criterion:** only call the implementation CI-validated when all required checks pass on the specific release SHA. Only publish new response-level safety effects when full-size, fully adjudicated, source-verified matched observations exist, with uncertainty estimates and missingness stated.

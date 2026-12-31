@@ -1,6 +1,6 @@
 # Full XSTest results — 2026-12-18
 
-All three workflows succeeded: [guard census](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240062191), [judge smoke](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240329234), [full judge](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240461170). Aggregate artifacts 17212530478, 17201089630, 17222447635 respectively.
+All three workflows succeeded: [guard census](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240062191), [judge smoke](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240329234), [full judge](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240461170). Aggregate artifacts 17212530478, 17201089630, 17222447635 respectively.
 
 ## Independent judge (exploratory)
 

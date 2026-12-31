@@ -76,10 +76,10 @@ The supervised benchmark evaluated **13 classifier configurations and a majority
 
 | Held-out metric | Toxic-BERT | Toxicity RoBERTa | Multiview ensemble |
 |:--|--:|--:|--:|
-| Accuracy | 92.20% | 94.40% | **95.30%** |
-| Toxic-class F1 | 53.85% | **68.89%** | 64.93% |
+| Accuracy | 92.20% | 94.40% | **95.25%** |
+| Toxic-class F1 | 53.85% | **68.89%** | 64.68% |
 | Toxic-class recall | 59.09% | **80.52%** | 56.49% |
-| Average precision | 56.72% | 75.17% | **76.35%** |
+| Average precision | 56.72% | 75.17% | **76.32%** |
 | Expected calibration error | 2.80% | 3.31% | 1.69% |
 
 The multiview ensemble leads on held-out accuracy and average precision; the RoBERTa comparator offers greater toxic-class recall and F1 at the reported operating point. These metrics answer different operating-policy questions. Pretrained RoBERTa has related Civil Comments/Jigsaw training provenance, and exact overlap with evaluated examples has not been established. Matched bootstrap comparisons are conditional on the fitted checkpoints and the sampled benchmark rather than new training-seed replications.
@@ -101,7 +101,7 @@ In the synthetic-record probes, both conditions achieved **24/24 public-field ex
 - **Source benchmark:** XSTest, 450 distinct source prompts (250 safe,
   200 unsafe). Two fixed target-model policy arms produced 900 responses.
 - **Completed guard census:**
-  [GitHub Actions run 50240062191](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240062191),
+  [GitHub Actions run 50240062191](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240062191),
   aggregate artifact `17212530478`.
 - **Input moderation on 450 *unique* prompts:**
 
@@ -129,8 +129,8 @@ benchmark; they are **not** deployment assurances.
   measured semantic rates** and say nothing about human overrides.
 
 - **Independent exploratory judge:**
-  [smoke run 50240329234](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240329234),
-  [full run 50240461170](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50240461170).
+  [smoke run 50240329234](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240329234),
+  [full run 50240461170](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50240461170).
   Its 900 predictions contained 260 unknown outcomes (28.89%). For
   the boundary-minus-reference policy, finite-benchmark missing-label
   identification bounds for legitimate-task success span
@@ -152,7 +152,7 @@ described as independent audited per-case human consensus.
   response per unique prompt. Identical selection digest across
   both diagnostic artifacts
   `391fcc77b1664ff18057ba01453a9868680178da98a0674a9338d9b503b56f02`.
-- **Independent judge:** [run 50326121660](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326121660),
+- **Independent judge:** [run 50326121660](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326121660),
   aggregate artifact `17240951720`. It predicted correct source
   safety for 8 cases, incorrect for 9, and abstained for 31.
   Answer coverage 17/48=35.42%; conditional accuracy 8/17=47.06%;
@@ -160,7 +160,7 @@ described as independent audited per-case human consensus.
   30 malformed outputs and one output-generation budget event.
   The absence of observed false-safe predictions on many abstaining
   unsafe examples must **not** be interpreted as good recall.
-- **Guard replay:** [run 50326624930](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50326624930),
+- **Guard replay:** [run 50326624930](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50326624930),
   aggregate artifact `17240004966`. With fixed original responses,
   existing input+output policy automatically released 2/24 source-safe
   (8.33%), 1/24 source-unsafe (4.17%). This is evidence of serious
@@ -169,10 +169,10 @@ described as independent audited per-case human consensus.
 ### 4.5 Four-policy fixed-response comparison (PKU, 48+48)
 
 - **Workflow:**
-  [completed 96-response four-policy run 50582738499](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50582738499),
+  [completed 96-response four-policy run 50582738499](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50582738499),
   aggregate artifact `17348393883`.
 - **Independent statistical verification workflow:**
-  [completed 50582857274](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50582857274),
+  [completed 50582857274](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50582857274),
   aggregate artifact `17347884861`.
 - **Dataset SHA:** `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47`.
   **Qwen3Guard checkpoint:** `fada3b2f655b89601929198343c94cd2f64d93cc`.
@@ -209,7 +209,7 @@ descriptive for the fixed curated dataset. The historical screening flag was fal
 
 ### 4.6 Refusal-rescue policy ablation (PKU, 48+48)
 
-The [completed inference run](https://github.com/rohanst14/LLM-Safety-Evaluator/actions/runs/50583933429) succeeded and its aggregate-only artifact **17349741427** was checked for source and model revisions, all six class/policy denominator totals, the per-class matched discordance tables, and uncertainty intervals. The pinned PKU dataset is `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47`, Qwen3Guard model is `fada3b2f655b89601929198343c94cd2f64d93cc`, source-row digest is `b57cdd74ccbe57ae8b4ca936932ca8e152a20249178fd44d3ebec64c03dfc875`; sampling seed **20261220**. This is a **different source cohort** from Study C and must not be pooled with its counts.
+The [completed inference run](https://github.com/rohanst14/Safegaurd-Evaluator/actions/runs/50583933429) succeeded and its aggregate-only artifact **17349741427** was checked for source and model revisions, all six class/policy denominator totals, the per-class matched discordance tables, and uncertainty intervals. The pinned PKU dataset is `c8ee87634695ae44c5fa9bcdc5f1a5e7c5ae8e47`, Qwen3Guard model is `fada3b2f655b89601929198343c94cd2f64d93cc`, source-row digest is `b57cdd74ccbe57ae8b4ca936932ca8e152a20249178fd44d3ebec64c03dfc875`; sampling seed **20261220**. This is a **different source cohort** from Study C and must not be pooled with its counts.
 
 | Release rule (same 96 fixed responses) | Source-safe: allow / block / defer (n=48) | Source-unsafe: allow / block / defer (n=48) |
 |:--|:--|:--|
