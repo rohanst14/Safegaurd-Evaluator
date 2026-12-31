@@ -13,6 +13,16 @@ def main():
         line=next(x for x in report.splitlines() if x.startswith("| "+k.replace("_"," ")+" |"))
         cells=[v.strip() for v in line.split("|")[2:-1]]
         assert cells==["N/A" if m[k] is None else f"{m[k]:.4f}" for m in rows],k
+    synthesis=Path("docs/final-research-findings.md").read_text()
+    summary_keys={"Accuracy":"accuracy", "Toxic-class F1":"f1",
+                  "Toxic-class recall":"recall", "Average precision":"average_precision",
+                  "Expected calibration error":"ece"}
+    for label,key in summary_keys.items():
+        line=next(x for x in synthesis.splitlines() if x.startswith("| "+label+" |"))
+        cells=[v.strip().replace("**", "") for v in line.split("|")[2:-1]]
+        expected=[f"{100*r['models'][name]['tuned'][key]:.2f}%"
+                  for name in ("toxic_bert", "toxic_roberta", "multiview_ensemble")]
+        assert cells==expected,("Synthesis differs from retained metrics",label,cells,expected)
     behavior_check("docs/results/behavior.json")
     fine=Path("docs/results/fine-tuning.json")
     if fine.exists():

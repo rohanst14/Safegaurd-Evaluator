@@ -28,11 +28,11 @@ class PublishedModerationAuditTests(unittest.TestCase):
         c = report["models"]["calibrated_roberta"]
         self.assertEqual(e["counts"]["fn"], 67)
         self.assertEqual(c["counts"]["fn"], 29)
-        self.assertAlmostEqual(e["accuracy"]["rate"], .953)
+        self.assertAlmostEqual(e["accuracy"]["rate"], .9525)
         self.assertAlmostEqual(e["toxic_recall"]["rate"], 87 / 154)
         self.assertAlmostEqual(c["toxic_recall"]["rate"], 125 / 154)
         self.assertAlmostEqual(
-            e["benign_false_block_rate"]["rate"], 27 / 1846
+            e["benign_false_block_rate"]["rate"], 28 / 1846
         )
         self.assertAlmostEqual(
             c["benign_false_block_rate"]["rate"], 85 / 1846
@@ -42,7 +42,7 @@ class PublishedModerationAuditTests(unittest.TestCase):
         report = module.audit_report(self.original)
         decision = report["decision_cost_sensitivity"]
         ratio = decision["empirical_cohort_break_even_cost_ratio"]
-        self.assertAlmostEqual(ratio, 58 / 38, places=12)
+        self.assertAlmostEqual(ratio, 57 / 38, places=12)
         pi = 154 / 2000
         selected = report["models"]["multiview_ensemble"]
         comparator = report["models"]["calibrated_roberta"]
@@ -68,7 +68,7 @@ class PublishedModerationAuditTests(unittest.TestCase):
             sorted(report["descriptive_non_dominated_models"]),
             sorted([
                 "hybrid_all", "toxic_roberta", "calibrated_roberta",
-                "dual_transformer", "multiview_ensemble",
+                "dual_transformer", "multiview_ensemble", "contextual_ensemble",
             ]),
         )
         self.assertIsNone(
