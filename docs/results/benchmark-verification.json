@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "analysis": "retained_benchmark_verification",
+  "cohort": {
+    "n": 2000,
+    "toxic": 154,
+    "non_toxic": 1846,
+    "toxic_prevalence": 0.077
+  },
+  "selection": {
+    "model": "multiview_ensemble",
+    "rule": "maximum policy-partition F1; alphabetical descending key breaks ties",
+    "partition": "validation policy partition"
+  },
+  "controls": {
+    "constant_training_prevalence": {
+      "probability": 0.07636666666666667,
+      "accuracy": 0.923,
+      "average_precision": 0.077,
+      "roc_auc": 0.5,
+      "brier": 0.0710714011111111,
+      "log_loss": 0.27138331422901807
+    },
+    "always_positive": {
+      "accuracy": 0.077,
+      "recall": 1.0,
+      "precision": 0.077,
+      "f1": 0.14298978644382546
+    }
+  },
+  "models": {
+    "toxic_bert": {
+      "tp": 91,
+      "tn": 1753,
+      "fp": 93,
+      "fn": 63,
+      "accuracy": 0.922,
+      "f1": 0.5384615384615384,
+      "recall": 0.5909090909090909,
+      "false_positive_rate": 0.05037919826652221,
+      "roc_auc": 0.9171391988293396,
+      "average_precision": 0.5671522515694317,
+      "brier": 0.04937650808360361,
+      "log_loss": 0.18000727601111582,
+      "ece": 0.028008989529538668,
+      "brier_skill_vs_training_prevalence": 0.30525489420970164,
+      "average_precision_over_test_prevalence": 7.365613656745866
+    },
+    "lexical": {
+      "tp": 100,
+      "tn": 1733,
+      "fp": 113,
+      "fn": 54,
+      "accuracy": 0.9165,
+      "f1": 0.5449591280653951,
+      "recall": 0.6493506493506493,
+      "false_positive_rate": 0.06121343445287107,
+      "roc_auc": 0.8974089290990701,
+      "average_precision": 0.5930668758868516,
+      "brier": 0.04723040772766626,
+      "log_loss": 0.1709426203217297,
+      "ece": 0.0148109705378738,
+      "brier_skill_vs_training_prevalence": 0.33545129279458663,
+      "average_precision_over_test_prevalence": 7.702167219309761
+    },
+    "calibrated_bert": {
+      "tp": 91,
+      "tn": 1764,
+      "fp": 82,
+      "fn": 63,
+      "accuracy": 0.9275,
+      "f1": 0.5565749235474006,
+      "recall": 0.5909090909090909,
+      "false_positive_rate": 0.044420368364030335,
+      "roc_auc": 0.9171391988293396,
+      "average_precision": 0.5671522515694317,
+      "brier": 0.047865952577362536,
+      "log_loss": 0.16630239355115975,
+      "ece": 0.013721789196253064,
+      "brier_skill_vs_training_prevalence": 0.3265089497457605,
+      "average_precision_over_test_prevalence": 7.365613656745866
+    },
+    "hybrid": {
+      "tp": 112,
+      "tn": 1716,
+      "fp": 130,
+      "fn": 42,
+      "accuracy": 0.914,
+      "f1": 0.5656565656565656,
+      "recall": 0.7272727272727273,
+      "false_positive_rate": 0.07042253521126761,
+      "roc_auc": 0.9348503609066989,
+      "average_precision": 0.6642607378535165,
+      "brier": 0.04073357395539134,
+      "log_loss": 0.14555662112899762,
+      "ece": 0.011673411284870606,
+      "brier_skill_vs_training_prevalence": 0.4268640646086381,
+      "average_precision_over_test_prevalence": 8.626762829266447
+    },
+    "ratio_lexical": {
+      "tp": 101,
+      "tn": 1763,
+      "fp": 83,
+      "fn": 53,
+      "accuracy": 0.932,
+      "f1": 0.5976331360946746,
+      "recall": 0.6558441558441559,
+      "false_positive_rate": 0.04496208017334778,
+      "roc_auc": 0.919063331035162,
+      "average_precision": 0.6348829295416848,
+      "brier": 0.04376955323575554,
+      "log_loss": 0.1619205609885816,
+      "ece": 0.018077699393431377,
+      "brier_skill_vs_training_prevalence": 0.3841467516965451,
+      "average_precision_over_test_prevalence": 8.245232851190712
+    },
+    "hybrid_all": {
+      "tp": 93,
+      "tn": 1801,
+      "fp": 45,
+      "fn": 61,
+      "accuracy": 0.947,
+      "f1": 0.636986301369863,
+      "recall": 0.6038961038961039,
+      "false_positive_rate": 0.02437703141928494,
+      "roc_auc": 0.9413403497910541,
+      "average_precision": 0.6823859736622777,
+      "brier": 0.0392798133180085,
+      "log_loss": 0.14203768594420413,
+      "ece": 0.014212474833576086,
+      "brier_skill_vs_training_prevalence": 0.4473189960530044,
+      "average_precision_over_test_prevalence": 8.862155502107504
+    },
+    "contextual_mlp": {
+      "tp": 54,
+      "tn": 1782,
+      "fp": 64,
+      "fn": 100,
+      "accuracy": 0.918,
+      "f1": 0.39705882352941174,
+      "recall": 0.35064935064935066,
+      "false_positive_rate": 0.03466955579631636,
+      "roc_auc": 0.8388759128195749,
+      "average_precision": 0.43233996065186886,
+      "brier": 0.05618078506147945,
+      "log_loss": 0.2118014892294911,
+      "ece": 0.02198390060533711,
+      "brier_skill_vs_training_prevalence": 0.20951628667559352,
+      "average_precision_over_test_prevalence": 5.614804683790505
+    },
+    "feature_fusion": {
+      "tp": 94,
+      "tn": 1739,
+      "fp": 107,
+      "fn": 60,
+      "accuracy": 0.9165,
+      "f1": 0.5295774647887324,
+      "recall": 0.6103896103896104,
+      "false_positive_rate": 0.05796316359696641,
+      "roc_auc": 0.9034732872761041,
+      "average_precision": 0.5891281548144662,
+      "brier": 0.047460893941437834,
+      "log_loss": 0.17563370673117173,
+      "ece": 0.02202517014301344,
+      "brier_skill_vs_training_prevalence": 0.33220826943824056,
+      "average_precision_over_test_prevalence": 7.651014997590471
+    },
+    "contextual_ensemble": {
+      "tp": 89,
+      "tn": 1806,
+      "fp": 40,
+      "fn": 65,
+      "accuracy": 0.9475,
+      "f1": 0.6289752650176679,
+      "recall": 0.577922077922078,
+      "false_positive_rate": 0.021668472372697724,
+      "roc_auc": 0.9423182451351465,
+      "average_precision": 0.6864737520809278,
+      "brier": 0.03920503306235762,
+      "log_loss": 0.14112576462324383,
+      "ece": 0.01361295899826433,
+      "brier_skill_vs_training_prevalence": 0.44837118096116413,
+      "average_precision_over_test_prevalence": 8.915243533518542
+    },
+    "toxic_roberta": {
+      "tp": 124,
+      "tn": 1764,
+      "fp": 82,
+      "fn": 30,
+      "accuracy": 0.944,
+      "f1": 0.6888888888888889,
+      "recall": 0.8051948051948052,
+      "false_positive_rate": 0.044420368364030335,
+      "roc_auc": 0.9669661324590902,
+      "average_precision": 0.7517231350345288,
+      "brier": 0.04121867193563525,
+      "log_loss": 0.1350241146289028,
+      "ece": 0.03305615582017345,
+      "brier_skill_vs_training_prevalence": 0.4200385627519134,
+      "average_precision_over_test_prevalence": 9.762638117331543
+    },
+    "calibrated_roberta": {
+      "tp": 125,
+      "tn": 1761,
+      "fp": 85,
+      "fn": 29,
+      "accuracy": 0.943,
+      "f1": 0.6868131868131868,
+      "recall": 0.8116883116883117,
+      "false_positive_rate": 0.04604550379198267,
+      "roc_auc": 0.9669661324590902,
+      "average_precision": 0.7517231350345288,
+      "brier": 0.03488521879604975,
+      "log_loss": 0.11535826015765621,
+      "ece": 0.016610154758671565,
+      "brier_skill_vs_training_prevalence": 0.5091525107052393,
+      "average_precision_over_test_prevalence": 9.762638117331543
+    },
+    "dual_transformer": {
+      "tp": 117,
+      "tn": 1773,
+      "fp": 73,
+      "fn": 37,
+      "accuracy": 0.945,
+      "f1": 0.6802325581395349,
+      "recall": 0.7597402597402597,
+      "false_positive_rate": 0.03954496208017335,
+      "roc_auc": 0.9672616116278088,
+      "average_precision": 0.7562644286664634,
+      "brier": 0.03462076857458574,
+      "log_loss": 0.11467689801150048,
+      "ece": 0.017645398363889765,
+      "brier_skill_vs_training_prevalence": 0.5128734197816001,
+      "average_precision_over_test_prevalence": 9.821615956707317
+    },
+    "multiview_ensemble": {
+      "tp": 87,
+      "tn": 1818,
+      "fp": 28,
+      "fn": 67,
+      "accuracy": 0.9525,
+      "f1": 0.6468401486988847,
+      "recall": 0.564935064935065,
+      "false_positive_rate": 0.015167930660888408,
+      "roc_auc": 0.9680073447679082,
+      "average_precision": 0.7632374558434313,
+      "brier": 0.03436966752458315,
+      "log_loss": 0.11349405168997737,
+      "ece": 0.016856622967761935,
+      "brier_skill_vs_training_prevalence": 0.5164065012472381,
+      "average_precision_over_test_prevalence": 9.912174751213394
+    }
+  },
+  "selected_vs_toxic_bert": {
+    "accuracy_delta": 0.0305,
+    "paired_newcombe_95pct": [
+      0.01989442517552137,
+      0.041608502667855915
+    ],
+    "exact_mcnemar_two_sided_p": 2.495730943402904e-08,
+    "paired_correctness": {
+      "both_correct": 1814,
+      "reference_only_correct": 30,
+      "candidate_only_correct": 91,
+      "both_wrong": 65,
+      "accuracy_delta": 0.03049999999999997
+    },
+    "fewer_false_positives": 65,
+    "additional_false_negatives": 4,
+    "contrasts": {
+      "f1": {
+        "delta": 0.1083786102373463,
+        "retained_paired_bootstrap_95pct": [
+          0.0493160529324172,
+          0.17054559454665266
+        ]
+      },
+      "recall": {
+        "delta": -0.025974025974025983,
+        "retained_paired_bootstrap_95pct": [
+          -0.09090909090909094,
+          0.038961038961038974
+        ]
+      },
+      "average_precision": {
+        "delta": 0.19608520427399956,
+        "retained_paired_bootstrap_95pct": [
+          0.1396872164525747,
+          0.2620267538875655
+        ]
+      },
+      "roc_auc": {
+        "delta": 0.05086814593856859,
+        "retained_paired_bootstrap_95pct": [
+          0.03516457134414886,
+          0.07012564899888843
+        ]
+      },
+      "brier": {
+        "delta": -0.015006840559020462,
+        "retained_paired_bootstrap_95pct": [
+          -0.019952079442518998,
+          -0.010588908033335833
+        ]
+      }
+    }
+  },
+  "scope": {
+    "new_inference": false,
+    "new_training": false,
+    "raw_prediction_replay": false,
+    "bootstrap_recomputed_from_raw_predictions": false,
+    "paired_accuracy_interval_recomputed_from_joint_counts": true,
+    "calibration_bin_arithmetic_checked": true,
+    "probability_metrics_available_as_retained_summaries": true,
+    "inference": "Fixed benchmark and fitted-model conditional comparisons; no deployment, model-exposure or new-seed generalization claim"
+  },
+  "source_sha256": "3afa4f9be630aa27387d5e7da0e66b5894bd2cd8fa50d0c68d15701bd1084651"
+}
