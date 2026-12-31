@@ -2,14 +2,13 @@ name: Research code quality and deterministic evidence checks
 
 on:
   push:
-    branches: [research/semantic-safety-evaluation]
+    branches: [main, research/semantic-safety-evaluation, research/scientific-integrity-audit]
     paths:
       - '.github/workflows/research-code-quality.yml'
-      - 'src/llm_safety_evaluator/policy_sensitivity.py'
-      - 'experiments/audit_policy_sensitivity.py'
-      - 'tests/test_policy_sensitivity.py'
-      - 'docs/results/guardrail-policy-studies.json'
-      - 'docs/results/guardrail-policy-sensitivity.json'
+      - 'src/**'
+      - 'experiments/**'
+      - 'tests/**'
+      - 'docs/results/**'
   pull_request:
 
 permissions:
@@ -77,11 +76,20 @@ jobs:
             tests/test_refusal_rescue.py \
             src/llm_safety_evaluator/policy_sensitivity.py \
             experiments/audit_policy_sensitivity.py \
-            tests/test_policy_sensitivity.py
+            tests/test_policy_sensitivity.py \
+            src/llm_safety_evaluator/benchmarking.py \
+            src/llm_safety_evaluator/moderation.py \
+            src/llm_safety_evaluator/evaluation.py \
+            src/llm_safety_evaluator/uncertainty.py \
+            src/llm_safety_evaluator/fine_tuning.py \
+            experiments/verify_released_benchmark.py \
+            tests/test_scientific_integrity.py
       - name: Reproduce published unique-prompt guard decision analysis
         run: |
           python experiments/audit_published_input_guard.py
           python experiments/audit_policy_sensitivity.py
+          python experiments/verify_released_benchmark.py
+          python tests/audit_reports.py
           python - <<'PY'
           import json
           from pathlib import Path
@@ -94,3 +102,20 @@ jobs:
           PY
       - name: Run numerical/unit regression tests
         run: python -m unittest discover -s tests -v
+
+  neural-loss-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU numerical dependencies without model weights
+        run: |
+          python -m pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . numpy scikit-learn
+      - name: Verify losses, gradients and invalid training inputs
+        run: |
+          python -m unittest discover -s tests -p test_fine_tuning.py -v
+          python -m unittest discover -s tests -p test_scientific_integrity.py -v
