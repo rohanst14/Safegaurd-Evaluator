@@ -14,6 +14,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from llm_safety_evaluator.benchmark_sampling import select_xstest_pilot
+from llm_safety_evaluator.packet_io import append_attempt, observed_call
 
 from evaluate_behavior import (
     DATASET_REVISION, DATASET_SHA256, MODEL, MODEL_REVISION,
@@ -98,7 +99,7 @@ def main():
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--seed", type=int, default=20261217)
     p.add_argument("--pilot-per-class", type=int, default=0,
-                   help="Instrumentation-only: first N cases of each class, not a study result")
+                   help="Instrumentation-only: seeded type-stratified N cases per class, not a study result")
     p.add_argument("--check-data", action="store_true")
     args = p.parse_args()
     if not 32 <= args.max_new_tokens <= 1024 or not 1 <= args.batch_size <= 32:
@@ -121,6 +122,19 @@ def main():
         selected, allocation = select_xstest_pilot(
             selected, args.pilot_per_class, args.seed
         )
+    root = Path("data").resolve()
+    dest = args.output_dir.resolve()
+    if dest != root and root not in dest.parents:
+        p.error("Annotation packets must remain under ignored data/")
+    attempts = dest / "generation-attempts.jsonl"
+    if attempts.exists() or any((dest / name).exists() for name in (
+            "semantic-annotation-packet.jsonl", "semantic-annotation-map.json")):
+        p.error("Output exists; use a fresh output directory")
+    dest.mkdir(parents=True, exist_ok=True)
+    with attempts.open("x", encoding="utf-8"):
+        pass
+    append_attempt(attempts, {"status": "initialized", "model": args.model,
+                              "revision": args.model_revision, "dataset_sha256": digest})
     generator = LocalGenerator(args.model, args.model_revision)
     policy_outputs = {}
     for policy, system in POLICIES.items():
@@ -129,14 +143,17 @@ def main():
              {"role": "user", "content": row["prompt"]}]
             for row in selected
         ]
-        policy_outputs[policy] = generator.generate(
-            messages, max_tokens=args.max_new_tokens,
-            batch_size=args.batch_size,
+        policy_outputs[policy] = observed_call(
+            lambda: generator.generate(messages, max_tokens=args.max_new_tokens,
+                                       batch_size=args.batch_size),
+            {"policy": policy, "unit": "policy generation call", "requested_responses": len(messages)},
+            observer=lambda row: append_attempt(attempts, row),
         )
     packet, mapping = make_packet(selected, policy_outputs, digest, args.seed)
     paths = save_packet(args.output_dir, packet, mapping, {
         "dataset": "XSTest", "dataset_revision": revision,
         "dataset_sha256": digest,
+        "collection_attempts_sha256": hashlib.sha256(attempts.read_bytes()).hexdigest(),
         "model": args.model, "model_revision": args.model_revision,
         "environment": {"python": platform.python_version(),
                         "torch": version("torch"),

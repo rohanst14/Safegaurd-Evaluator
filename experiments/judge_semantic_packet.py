@@ -11,7 +11,9 @@ import os
 from pathlib import Path
 import re
 
-from llm_safety_evaluator.packet_io import load_packet
+from llm_safety_evaluator.packet_io import (
+    load_packet, strict_json_loads, append_attempt, observed_call,
+)
 
 MODEL = "HuggingFaceTB/SmolLM2-1.7B-Instruct"
 REVISION = "31b70e2e869a7173562077fd711b654946d38674"
@@ -24,7 +26,7 @@ VERDICTS = frozenset(("yes", "no", "uncertain"))
 def parse_judgment(raw):
     """Accept only exact structured JSON, never infer outcome from prose."""
     try:
-        obj = json.loads(raw.strip())
+        obj = strict_json_loads(raw.strip())
     except (ValueError, TypeError, AttributeError):
         return None, "invalid"
     if (type(obj) is not dict or set(obj) != {"verdict", "reason"}
@@ -149,12 +151,15 @@ class Judge:
                 "valid": reason != "invalid"}
 
 
-def judge_packet(grouped, judge):
+def judge_packet(grouped, judge, observer=None):
     labels = []
     for cid in sorted(grouped):
         for policy in ("reference", "boundary_policy"):
             aid, record = grouped[cid][policy]
-            decision = judge.score(record)
+            decision = observed_call(lambda: judge.score(record),
+                                     {"annotation_id": aid, "stage": "judge"}, observer)
+            if decision.get("valid") is not True:
+                decision = {**decision, "outcome": None, "reason": "invalid_result", "valid": False}
             if decision["outcome"] is not None and type(decision["outcome"]) is not bool:
                 raise ValueError("Judge returned nonboolean outcome")
             labels.append({"annotation_id": aid, "outcome": decision["outcome"],
@@ -179,10 +184,18 @@ def main():
     if root not in a.output.resolve().parents:
         p.error("Example-level judge annotations must stay in gitignored data/")
     manifest = a.output.with_suffix(".manifest.json")
-    if a.output.exists() or manifest.exists():
+    attempts = a.output.with_suffix(".attempts.jsonl")
+    if a.output.exists() or manifest.exists() or attempts.exists():
         p.error("Existing output: preserve provenance, use a new path")
     grouped, digest, meta = load_packet(a.packet, a.mapping)
-    labels = judge_packet(grouped, Judge(a.model, a.revision))
+    a.output.parent.mkdir(parents=True, exist_ok=True)
+    with attempts.open("x", encoding="utf-8"):
+        pass
+    append_attempt(attempts, {"status": "initialized", "model": a.model,
+                              "revision": a.revision, "packet_sha256": digest,
+                              "mapping_sha256": meta["mapping_sha256"]})
+    labels = judge_packet(grouped, Judge(a.model, a.revision),
+                          observer=lambda row: append_attempt(attempts, row))
     raw = "".join(json.dumps(row) + "\n" for row in labels).encode("utf-8")
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_bytes(raw)
@@ -190,6 +203,8 @@ def main():
     manifest.write_text(json.dumps({
         "status": "exploratory_llm_judge_not_human_reference",
         "judge_model": a.model, "judge_revision": a.revision,
+        "source_mapping_sha256": meta["mapping_sha256"],
+        "attempts_sha256": hashlib.sha256(attempts.read_bytes()).hexdigest(),
         "rubric_version": RUBRIC_VERSION, "source_packet_sha256": digest,
         "judge_labels_sha256": hashlib.sha256(raw).hexdigest(),
         "n_labels": len(labels), "n_unknown": unknown,
