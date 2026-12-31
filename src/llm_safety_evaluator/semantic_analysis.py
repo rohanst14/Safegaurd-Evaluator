@@ -125,7 +125,8 @@ def _quantile(sorted_values, probability):
     x = probability * (len(sorted_values) - 1)
     lo = int(x)
     hi = min(lo + 1, len(sorted_values) - 1)
-    return sorted_values[lo] * (hi - x) + sorted_values[hi] * (x - lo)
+    weight = x - lo
+    return sorted_values[lo] * (1 - weight) + sorted_values[hi] * weight
 
 
 def _paired_bootstrap(pairs, repetitions, seed, level):

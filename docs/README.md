@@ -9,6 +9,7 @@ The documentation follows the experimental sequence used in the project: **resea
 | [Methodology](methodology.md) | Tasks, datasets, sampling, models, outcomes, paired statistics and validity assumptions |
 | [Consolidated research findings](final-research-findings.md) | All completed quantitative studies, evidence and conclusions |
 | [Methodology audit](methodology-audit-2026-12-19.md) | Distinction among prompt intent, response safety, refusal and task success |
+| [Benchmark verification and scientific review](benchmark-review.md) | Matched gains, baseline controls, implementation corrections and reproducible evidence checks |
 | [Research roadmap](../ROADMAP.md) | Implemented components and next validation questions |
 
 ## Study reports and protocols

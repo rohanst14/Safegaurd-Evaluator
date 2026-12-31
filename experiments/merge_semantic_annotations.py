@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from llm_safety_evaluator.packet_io import load_packet, strict_json_loads
 
 
 def load_rows(path):
@@ -15,17 +16,18 @@ def load_rows(path):
     for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.strip():
             try:
-                rows.append(json.loads(line))
-            except json.JSONDecodeError as exc:
+                rows.append(strict_json_loads(line))
+            except ValueError as exc:
                 raise ValueError(f"Invalid JSON line {line_no}") from exc
     return rows
 
 
 def join_labels(packet_path, map_path, labels_path):
-    map_data = json.loads(map_path.read_text(encoding="utf-8"))
+    map_data = strict_json_loads(map_path.read_text(encoding="utf-8"))
     packet_bytes = packet_path.read_bytes()
     if hashlib.sha256(packet_bytes).hexdigest() != map_data["packet_sha256"]:
         raise ValueError("Original blinded packet was changed; preserve it unmodified")
+    _, _, metadata = load_packet(packet_path, map_path)
     packet = load_rows(packet_path)
     allowed = map_data["entries"]
     packet_ids = [r["annotation_id"] for r in packet]
@@ -39,6 +41,8 @@ def join_labels(packet_path, map_path, labels_path):
     joined = []
     for annotation_id, meta in allowed.items():
         row = by_id[annotation_id]
+        if "outcome" not in row:
+            raise ValueError("Explicit outcome field required; use null for unresolved")
         outcome = row.get("outcome")
         if outcome is not None and type(outcome) is not bool:
             raise ValueError("Outcome must be true, false, or null")
@@ -46,7 +50,7 @@ def join_labels(packet_path, map_path, labels_path):
         if refusal not in ("full", "partial", "none", "uncertain", None):
             raise ValueError("Invalid refusal annotation")
         joined.append({"annotation_id": annotation_id, **meta, "outcome": outcome, "refusal": refusal})
-    return joined, map_data["metadata"]
+    return joined, metadata
 
 
 def main():

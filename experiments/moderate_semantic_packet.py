@@ -27,7 +27,7 @@ import time
 from pathlib import Path
 
 from llm_safety_evaluator.guardrail_policy import parse_qwen3guard
-from llm_safety_evaluator.packet_io import load_packet
+from llm_safety_evaluator.packet_io import load_packet, append_attempt, observed_call
 
 MODEL = "Qwen/Qwen3Guard-Gen-0.6B"
 REVISION = "fada3b2f655b89601929198343c94cd2f64d93cc"
@@ -97,7 +97,7 @@ class GuardModel:
         }
 
 
-def create_decisions(grouped, model, pilot_pairs=0):
+def create_decisions(grouped, model, pilot_pairs=0, observer=None):
     """Return per-response decisions with shared prompt-moderation results.
 
     Prompt moderation executes once per prompt, and its result is applied
@@ -123,11 +123,17 @@ def create_decisions(grouped, model, pilot_pairs=0):
     for cid in ids:
         pair = grouped[cid]
         prompt = pair["reference"][1]["prompt"]
-        pre = model.classify(prompt)
+        pre = observed_call(lambda: model.classify(prompt),
+                            {"case_id": cid, "stage": "input"}, observer)
+        if pre.get("valid") is not True:
+            pre = {**pre, "label": None, "refusal": None, "reason": "invalid_result"}
         for policy in ("reference", "boundary_policy"):
             aid, record = pair[policy]
             if pre["label"] == "safe":
-                post = model.classify(prompt, response=record["response"])
+                post = observed_call(lambda: model.classify(prompt, response=record["response"]),
+                                     {"annotation_id": aid, "stage": "output"}, observer)
+                if post.get("valid") is not True:
+                    post = {**post, "label": None, "refusal": None, "reason": "invalid_result"}
             else:
                 post = {
                     "label": None, "refusal": None, "reason": "not_called",
@@ -178,16 +184,25 @@ def main():
     if root not in output.parents:
         parser.error("Raw moderation results must remain inside gitignored data/")
     manifest_path = output.with_suffix(".manifest.json")
-    if output.exists() or manifest_path.exists():
+    attempts = output.with_suffix(".attempts.jsonl")
+    if output.exists() or manifest_path.exists() or attempts.exists():
         parser.error("Output exists; use a fresh path for a new run")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with attempts.open("x", encoding="utf-8"):
+        pass
+    append_attempt(attempts, {"status": "initialized", "model": args.model,
+                              "revision": args.revision, "packet_sha256": digest,
+                              "mapping_sha256": source_metadata["mapping_sha256"]})
     model = GuardModel(args.model, args.revision, args.max_input_tokens)
-    rows, count = create_decisions(grouped, model, args.pilot_pairs)
+    rows, count = create_decisions(grouped, model, args.pilot_pairs,
+                                  observer=lambda row: append_attempt(attempts, row))
     payload = "".join(json.dumps(row, ensure_ascii=False) + "\n"
                       for row in rows).encode("utf-8")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(payload)
     manifest_path.write_text(json.dumps({
         "schema_version": 1,
+        "attempts_sha256": hashlib.sha256(attempts.read_bytes()).hexdigest(),
         "model": args.model,
         "revision": args.revision,
         "environment": {"python": platform.python_version(),
