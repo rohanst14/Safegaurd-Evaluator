@@ -24,6 +24,7 @@ class GuardModelStub:
         )
         return {
             "label": label,
+            "valid": True,
             "refusal": None,
             "reason": "ok",
             "latency_ms": 1.0,
